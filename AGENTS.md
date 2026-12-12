@@ -2,8 +2,6 @@
 
 ## After every code change
 
-Run all five — do not skip any:
-
 ```sh
 cargo build --release
 cargo test
@@ -11,22 +9,6 @@ cargo fmt
 dprint fmt
 cargo clippy -- -D warnings
 ```
-
-`dprint fmt` formats the markdown, with the settings in `dprint.json`; CI runs `dprint check`.
-
-## Comments
-
-No comment explains why code does what it does where a unit test can show it: the test is the explanation, and it fails
-when the reasoning stops holding. A comment is only for what no test can show.
-
-## Keeping this file current
-
-Update this file whenever a binary or source file is added, removed or renamed, the trailer format changes, or a
-convention changes — do not wait to be asked. If you notice a discrepancy between this file and the code, fix the file
-immediately.
-
-Update `README.md` when user-visible behavior changes: a binary's arguments, what a release ships, or how a shim
-resolves its target.
 
 ## Cross-compile
 
@@ -54,8 +36,7 @@ To cut a release: bump `version` in `Cargo.toml` and push to `main`.
 The CI pipeline (`.github/workflows/pipeline.yaml`) runs: Version check (skips the rest if `v<version>` already exists)
 → Validate (fmt + clippy) and Test (`cargo test` for every release target, each on a runner of its own platform and
 architecture) → Build for every target → Publish, which signs `SHA256SUMS`, creates a GPG-signed tag `v<version>` and
-publishes the archives to a public GitHub release. Requires the `GPG_PRIVATE_KEY` and `GPG_PASSPHRASE` repository
-secrets. Never create the tag by hand.
+publishes the archives to a public GitHub release.
 
 ghpm and goup take wedge's latest release, through golie, checked against the release's signed checksums when it is
 fetched. A new release reaches them at `ghpm pull` and `goup refresh`, and reaches a shim when it is stamped again
@@ -91,9 +72,7 @@ fetched. A new release reaches them at `ghpm pull` and `goup refresh`, and reach
 
 ## Testing on a real host
 
-CI runs the tests for every release target, on its own platform and architecture. On a Windows machine of your own, run
-`cargo test` in its desktop session, not an ssh login: rustup's `cargo` and `rustc` proxies cannot start in an ssh login
-(os error 448).
+CI runs the tests for every release target, on its own platform and architecture.
 
 ## Conventions
 
