@@ -57,8 +57,8 @@ pub fn named_for(arg0: &std::ffi::OsStr, target: &std::path::Path) -> bool {
     }
 }
 
-/// on windows a stamped `%NAME%` is the environment's NAME when the shim runs, so one shim serves every user (a
-/// machine-wide shell set to `%USERPROFILE%\...`); a unix path is taken as written
+/// on windows a stamped `%NAME%` is expanded when the shim runs, so one shim serves every user; a unix path is taken
+/// as written
 pub fn expand_env(s: &str) -> String {
     if cfg!(windows) {
         data::expand(s, |k| std::env::var(k).ok())
@@ -88,7 +88,7 @@ mod tests {
 
     #[test]
     fn a_pinned_or_renamed_shim_does_not() {
-        // mise run as `mise@2026.4.11` looks for a tool of that name on PATH, finds the shim, and runs it again
+        // a program run under a pinned name may look for that name on PATH, and would find the shim again
         assert!(!named(
             "mise@2026.4.11",
             "/x/mise@2026.4.11/2026.4.11/mise/bin/mise"

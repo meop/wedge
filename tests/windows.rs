@@ -60,8 +60,8 @@ fn says_hostname(shim: &Path) -> bool {
         .eq_ignore_ascii_case(&std::env::var("COMPUTERNAME").unwrap())
 }
 
-/// a symlink, which Windows lets only an elevated process or Developer Mode make. CI's runner is elevated, so there
-/// they are always made; elsewhere the cases that need one are left out, saying so
+/// a symlink, which Windows lets only an elevated process or Developer Mode make; without one, the cases that need it
+/// are left out, saying so
 fn symlinked(made: std::io::Result<()>) -> bool {
     const ERROR_PRIVILEGE_NOT_HELD: i32 = 1314;
     match made {

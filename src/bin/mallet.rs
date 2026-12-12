@@ -60,10 +60,8 @@ fn stamp(
     stamped
 }
 
-/// on macOS a Mach-O template gets an identity of its own, from where the shim lives: a UUID and a signing
-/// identifier no other shim has, the same at every restamp whatever wedge it comes from, and an ad-hoc signature, as
-/// the linker signed the template, that covers the trailer too. anything else is the template, byte for byte, with
-/// the trailer after it
+/// on macOS a Mach-O shim gets a UUID and signing identifier from where it lives, the same at every restamp and shared
+/// with no other shim, and an ad-hoc signature that covers the trailer too
 fn write_shim(
     template: &Path,
     trailer: &[u8],

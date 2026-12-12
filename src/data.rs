@@ -17,7 +17,7 @@ impl Trailer {
         Self::read_from(&std::env::current_exe().ok()?)
     }
 
-    /// the trailer at the end of the file, or, in a Mach-O mallet signed, right before the code signature
+    /// the trailer at the end of the file, or, in a signed Mach-O, right before the code signature
     pub fn read_from(path: &Path) -> Option<Self> {
         let mut f = fs::File::open(path).ok()?;
         let file_len = f.seek(SeekFrom::End(0)).ok()?;
@@ -60,7 +60,7 @@ impl Trailer {
         })
     }
 
-    /// with no arguments the trailer is the path-only one, byte for byte as before arguments existed
+    /// with no arguments the trailer is the path-only one
     pub fn append_to(
         source_path: &Path,
         args: &[String],

@@ -1,6 +1,5 @@
 //! A stamped shim's own identity on macOS: a Mach-O UUID and a code signature identifier, both derived from a key
-//! (the shim's path), then the ad-hoc signature that covers them, written as a linker writes one. The same key gives
-//! the same identity whatever wedge template it is stamped from, and two keys never share one
+//! (the shim's path), and the ad-hoc signature that covers them
 
 use crate::sha256;
 
@@ -147,8 +146,7 @@ pub fn code_signature_offset(header: &[u8]) -> Option<usize> {
 }
 
 /// a template with its UUID, identifier and ad-hoc signature replaced by the ones `key` gives, and `trailer` placed
-/// right before the signature, so the signature covers it and the file still ends with the signature, as macOS
-/// requires of a signed program. whatever followed the template's signature is left out
+/// right before the signature: macOS requires a signed program to end with its signature
 pub fn restamp(template: &[u8], key: &str, name: &str, trailer: &[u8]) -> Result<Vec<u8>, String> {
     let l = layout(template)?;
     let ident = identifier_for(name, key);

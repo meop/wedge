@@ -44,8 +44,8 @@ pub fn spawn_target(
     }
 
     let mut cmd = Command::new(target);
-    // the target runs under the shim's name, as through a symlink, so whatever reads its argv (ps, a terminal
-    // multiplexer saving the session) sees `claude` rather than the versioned path behind it
+    // the target runs under the shim's name, as through a symlink, so its argv shows that rather than the versioned
+    // path behind it
     let mut own = std::env::args_os();
     if let Some(arg0) = own.next().filter(|_| as_shim) {
         cmd.arg0(arg0);

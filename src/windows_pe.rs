@@ -8,8 +8,8 @@ pub enum Subsystem {
     Unknown(u16),
 }
 
-/// The subsystem of the program at path, or of the program an App Execution Alias there starts: what an MSIX package
-/// puts on PATH, as winget's pwsh does, is one, and Windows refuses to open it as a file.
+/// The subsystem of the program at path, or of the program an App Execution Alias there starts: an MSIX package puts
+/// aliases on PATH, and Windows refuses to open one as a file.
 pub fn detect(path: &Path) -> io::Result<Subsystem> {
     match fs::File::open(path) {
         Ok(f) => detect_file(f),
